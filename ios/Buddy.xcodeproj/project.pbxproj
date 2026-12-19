@@ -1,0 +1,394 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		73F83E32D92D432CA294F004 /* OpticalModels in Resources */ = {isa = PBXBuildFile; fileRef = 73F83E32D92D432CA294F005; };
+		01DEF06873CAA7D6A7F0E436 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A7947FDF0DB752FCA6617A2 /* Foundation.framework */; };
+		08201BF1BEAA42229C1120F2 /* Brain.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38800395C68E6517CB98E8B /* Brain.swift */; };
+		1998610F06313466362A8754 /* Consultation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC737004A76E712D58E6946D /* Consultation.swift */; };
+		1CBB2DD9427507C1C77EA936 /* Diary.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF2DD44B7A0B6BA25CCA2DA3 /* Diary.swift */; };
+		3F910D7458240B6B18E8B7BC /* SceneCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEBE9CFAB0252A4F1BBA4F11 /* SceneCamera.swift */; };
+		458C0750FB0E4B791A19967B /* Local.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFDC462679131DA4B74D2E9 /* Local.swift */; };
+		5DB2988B5EC2C74F631FE91B /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB86C5C319A9AB93E1BE120E /* Voice.swift */; };
+		72EACFF5ACF884A9A5DCB669 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 991C697B09A9A979F19924E2 /* Home.swift */; };
+		7FCAB07BBA2F5F43D9EA6911 /* FrameCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF874583052AB22E5C4B396A /* FrameCapture.swift */; };
+		9D894982819943F30AD2D917 /* Comparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225B49B133857A67A1276904 /* Comparison.swift */; };
+		A09EC8B40C49568CE53E9247 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6DB8B8BEE2D7965A4E58C7 /* Diagnostics.swift */; };
+		A80850A204C0C77A3D64A3DC /* WakePhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290A1B075A7CE7413028C64E /* WakePhrase.swift */; };
+		AE95ACC1D3994D0596B443CD /* ConsultationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9388A4106D6600BF0FE71C7 /* ConsultationView.swift */; };
+		BCC63FD2A5BA8AEBC61B4881 /* Recording.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AD853992EED6C88BB4DF69 /* Recording.swift */; };
+		CEFA2FA6F8D4E046EE8FF1F0 /* FrameMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C80E761022B489C634D6627 /* FrameMemory.swift */; };
+		E4489435CD860DC8B12736C2 /* DiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F193AD4E25AA98F5995704 /* DiaryView.swift */; };
+		EEE61295FBE29BC75A25FB4B /* PublicSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4AADDD4FB0B58FB541AC9C /* PublicSkill.swift */; };
+		FB471619F62DB0AC97F318C6 /* DiaryCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB18DC66DF080F051DFEF00 /* DiaryCapture.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		73F83E32D92D432CA294F005 /* OpticalModels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = OpticalModels; sourceTree = SOURCE_ROOT; };
+		08F193AD4E25AA98F5995704 /* DiaryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DiaryView.swift; path = Buddy/Views/DiaryView.swift; sourceTree = "<group>"; };
+		1A7947FDF0DB752FCA6617A2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		1B6DB8B8BEE2D7965A4E58C7 /* Diagnostics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Diagnostics.swift; path = Buddy/Audio/Diagnostics.swift; sourceTree = "<group>"; };
+		225B49B133857A67A1276904 /* Comparison.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Comparison.swift; path = Buddy/Memory/Comparison.swift; sourceTree = "<group>"; };
+		290A1B075A7CE7413028C64E /* WakePhrase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WakePhrase.swift; path = Buddy/Memory/WakePhrase.swift; sourceTree = "<group>"; };
+		2DFDC462679131DA4B74D2E9 /* Local.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Local.swift; path = Buddy/Inference/Local.swift; sourceTree = "<group>"; };
+		4CB18DC66DF080F051DFEF00 /* DiaryCapture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DiaryCapture.swift; path = Buddy/Views/DiaryCapture.swift; sourceTree = "<group>"; };
+		6D4AADDD4FB0B58FB541AC9C /* PublicSkill.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PublicSkill.swift; path = Buddy/Inference/PublicSkill.swift; sourceTree = "<group>"; };
+		703044CBB89E8E20E3D05259 /* Buddy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Buddy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		991C697B09A9A979F19924E2 /* Home.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Home.swift; path = Buddy/Views/Home.swift; sourceTree = "<group>"; };
+		9C80E761022B489C634D6627 /* FrameMemory.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FrameMemory.swift; path = Buddy/Memory/FrameMemory.swift; sourceTree = "<group>"; };
+		BC737004A76E712D58E6946D /* Consultation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Consultation.swift; path = Buddy/Memory/Consultation.swift; sourceTree = "<group>"; };
+		CF874583052AB22E5C4B396A /* FrameCapture.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FrameCapture.swift; path = Buddy/Views/FrameCapture.swift; sourceTree = "<group>"; };
+		D38800395C68E6517CB98E8B /* Brain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Brain.swift; path = Buddy/Memory/Brain.swift; sourceTree = "<group>"; };
+		D4AD853992EED6C88BB4DF69 /* Recording.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Recording.swift; path = Buddy/Views/Recording.swift; sourceTree = "<group>"; };
+		E9388A4106D6600BF0FE71C7 /* ConsultationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConsultationView.swift; path = Buddy/Views/ConsultationView.swift; sourceTree = "<group>"; };
+		EB86C5C319A9AB93E1BE120E /* Voice.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Voice.swift; path = Buddy/Audio/Voice.swift; sourceTree = "<group>"; };
+		EF2DD44B7A0B6BA25CCA2DA3 /* Diary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Diary.swift; path = Buddy/Memory/Diary.swift; sourceTree = "<group>"; };
+		FEBE9CFAB0252A4F1BBA4F11 /* SceneCamera.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SceneCamera.swift; path = Buddy/Views/SceneCamera.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EDCF34F68BACBF03D89DDE1A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01DEF06873CAA7D6A7F0E436 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5C6F27BB60FF110363162944 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				703044CBB89E8E20E3D05259 /* Buddy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A29680FD87E8370BF2C85D9C /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				1A7947FDF0DB752FCA6617A2 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		ACA4ACFA0AC2720BB8660D43 = {
+			isa = PBXGroup;
+			children = (
+				5C6F27BB60FF110363162944 /* Products */,
+				C07D317CA00E704FABAB7FF0 /* Frameworks */,
+				EB86C5C319A9AB93E1BE120E /* Voice.swift */,
+				2DFDC462679131DA4B74D2E9 /* Local.swift */,
+				73F83E32D92D432CA294F005 /* OpticalModels */,
+				D38800395C68E6517CB98E8B /* Brain.swift */,
+				991C697B09A9A979F19924E2 /* Home.swift */,
+				6D4AADDD4FB0B58FB541AC9C /* PublicSkill.swift */,
+				9C80E761022B489C634D6627 /* FrameMemory.swift */,
+				CF874583052AB22E5C4B396A /* FrameCapture.swift */,
+				EF2DD44B7A0B6BA25CCA2DA3 /* Diary.swift */,
+				4CB18DC66DF080F051DFEF00 /* DiaryCapture.swift */,
+				08F193AD4E25AA98F5995704 /* DiaryView.swift */,
+				290A1B075A7CE7413028C64E /* WakePhrase.swift */,
+				1B6DB8B8BEE2D7965A4E58C7 /* Diagnostics.swift */,
+				225B49B133857A67A1276904 /* Comparison.swift */,
+				D4AD853992EED6C88BB4DF69 /* Recording.swift */,
+				FEBE9CFAB0252A4F1BBA4F11 /* SceneCamera.swift */,
+				BC737004A76E712D58E6946D /* Consultation.swift */,
+				E9388A4106D6600BF0FE71C7 /* ConsultationView.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		C07D317CA00E704FABAB7FF0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A29680FD87E8370BF2C85D9C /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2AD4347F30AD085E1FD561B0 /* Buddy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9BE1ACAABB7AC3397EF528F7 /* Build configuration list for PBXNativeTarget "Buddy" */;
+			buildPhases = (
+				AE5B620083349D41A41D7B2A /* Sources */,
+				EDCF34F68BACBF03D89DDE1A /* Frameworks */,
+				3F67D358EDB74F304208C7BF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Buddy;
+			productName = Buddy;
+			productReference = 703044CBB89E8E20E3D05259 /* Buddy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		91911ADFFD6B3D6B0277AFBF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					2AD4347F30AD085E1FD561B0 = {
+						DevelopmentTeam = 275JUBA6T3;
+					};
+				};
+			};
+			buildConfigurationList = D0DCBB4D007B37ACBE896437 /* Build configuration list for PBXProject "Buddy" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ACA4ACFA0AC2720BB8660D43;
+			productRefGroup = 5C6F27BB60FF110363162944 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2AD4347F30AD085E1FD561B0 /* Buddy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3F67D358EDB74F304208C7BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73F83E32D92D432CA294F004 /* OpticalModels in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AE5B620083349D41A41D7B2A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5DB2988B5EC2C74F631FE91B /* Voice.swift in Sources */,
+				458C0750FB0E4B791A19967B /* Local.swift in Sources */,
+				08201BF1BEAA42229C1120F2 /* Brain.swift in Sources */,
+				72EACFF5ACF884A9A5DCB669 /* Home.swift in Sources */,
+				EEE61295FBE29BC75A25FB4B /* PublicSkill.swift in Sources */,
+				CEFA2FA6F8D4E046EE8FF1F0 /* FrameMemory.swift in Sources */,
+				7FCAB07BBA2F5F43D9EA6911 /* FrameCapture.swift in Sources */,
+				1CBB2DD9427507C1C77EA936 /* Diary.swift in Sources */,
+				FB471619F62DB0AC97F318C6 /* DiaryCapture.swift in Sources */,
+				E4489435CD860DC8B12736C2 /* DiaryView.swift in Sources */,
+				A80850A204C0C77A3D64A3DC /* WakePhrase.swift in Sources */,
+				A09EC8B40C49568CE53E9247 /* Diagnostics.swift in Sources */,
+				9D894982819943F30AD2D917 /* Comparison.swift in Sources */,
+				BCC63FD2A5BA8AEBC61B4881 /* Recording.swift in Sources */,
+				3F910D7458240B6B18E8B7BC /* SceneCamera.swift in Sources */,
+				1998610F06313466362A8754 /* Consultation.swift in Sources */,
+				AE95ACC1D3994D0596B443CD /* ConsultationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0838BC2EA27C811FED470479 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 275JUBA6T3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Capture a photo or short video for your private vision diary or read text on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Capture your question on device.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a frame photo for local memory.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Recognize speech on device.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = in.buddyvision.runtime;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		30963D76AF84900CFD691205 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4F80547C4EB9325AC8A9F09F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C0E94E78AB872EFC5971E6B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 275JUBA6T3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Capture a photo or short video for your private vision diary or read text on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Capture your question on device.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a frame photo for local memory.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Recognize speech on device.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = in.buddyvision.runtime;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9BE1ACAABB7AC3397EF528F7 /* Build configuration list for PBXNativeTarget "Buddy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E94E78AB872EFC5971E6B5 /* Release */,
+				0838BC2EA27C811FED470479 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D0DCBB4D007B37ACBE896437 /* Build configuration list for PBXProject "Buddy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F80547C4EB9325AC8A9F09F /* Debug */,
+				30963D76AF84900CFD691205 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 91911ADFFD6B3D6B0277AFBF /* Project object */;
+}
