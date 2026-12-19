@@ -1,5 +1,5 @@
 Swift unit cases 32 passed, 0 failed, 0 blockers. 100 %
-Suite ms 18.880009651184082 | API charges ₹0 | device and live model runs 0
+Suite ms 25.081992149353027 | API charges ₹0 | device and live model runs 0
 Frame persistence, image bytes, local recall, identity and location checks passed.
 Distance checks passed · stable surfaces, sparse features, conflicting depth and tracking loss
 Tamil memory, privacy, wake, commands and comparison checks passed

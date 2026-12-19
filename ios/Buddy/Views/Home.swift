@@ -58,7 +58,7 @@ struct Home: View {
     @State var answer = ""
     @State private var preview = ""
     @State var route = "On device"
-    @State var locale = "en-IN"
+    private let locale = Voice.english
     @State var turn = UUID()
     @State var count = 0
     @State var blocks = 0
@@ -116,11 +116,7 @@ struct Home: View {
             NavigationStack {
                 VStack(alignment:.leading,spacing:18) {
                     CallHeader(network:link.status, latest:trace.first, total:confirmedCost, pending:unresolved)
-                    Picker("Language",selection:$locale) {
-                        Text("English").tag("en-IN")
-                        Text("हिन्दी / Hinglish").tag("hi-IN")
-                        Text("தமிழ்").tag("ta-IN")
-                    }.pickerStyle(.segmented)
+                    Text("English · On-device speech").font(.caption).foregroundStyle(.secondary)
                     HStack(spacing:24) {
                         Toggle("Hey Buddy", isOn:$handsFree)
                         Button("Voice",systemImage:"speaker.wave.2") {
@@ -128,7 +124,9 @@ struct Home: View {
                             voicePicker = true
                         }.buttonStyle(.bordered)
                     }
-                    Text(voice.status).font(.caption.bold()).foregroundStyle(.secondary)
+                    VStack(alignment:.leading,spacing:2) {
+                        Text(voice.status).font(.caption.bold()).foregroundStyle(.secondary)
+                    }
                     ScrollView {
                         if let selectedFrame, let photo = UIImage(contentsOfFile:frameStore.image(selectedFrame).path) {
                             Image(uiImage:photo).resizable().scaledToFit().frame(maxHeight:230).accessibilityLabel(selectedFrame.name)
@@ -231,7 +229,6 @@ struct Home: View {
                 updateWake()
             }
         }
-        .onChange(of:locale) { _,_ in interrupt(); updateWake() }
         .onChange(of:scenePhase) { _,phase in
             if phase == .background { interrupt() }
         }
@@ -249,7 +246,6 @@ struct Home: View {
         .task {
             do {
                 Diagnostics.shared.add(.launched)
-                Task { await Diagnostics.tamilCheck() }
                 archive = try db.fetch(FetchDescriptor<Archive>()).first
                 if let archive { brain = try JSONDecoder().decode(Brain.self,from:archive.data) }
                 do { try frameStore.prepare(); frames = try frameStore.history() }

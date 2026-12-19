@@ -15,6 +15,8 @@ struct ConsultationView: View {
   @State private var photoAdded = false
   @State private var completed: DiaryEntry?
   @State private var confirmCancel = false
+  @AppStorage("buddy.reviewSpeech") private var reviewSpeech = false
+  @State private var pendingSpeech: String?
   @State private var prompt = ""
   @State private var typed = ""
   @State private var correction: ReportMoment?
@@ -26,7 +28,7 @@ struct ConsultationView: View {
   private var tamil: Bool { locale.hasPrefix("ta") }
   private var hindi: Bool { locale.hasPrefix("hi") }
   private var listeningAllowed: Bool {
-    correction == nil && active && phase == .active && !editing && completed == nil && !photo && !confirmCancel
+    pendingSpeech == nil && correction == nil && active && phase == .active && !editing && completed == nil && !photo && !confirmCancel
   }
 
   var body: some View {
@@ -38,6 +40,13 @@ struct ConsultationView: View {
           Text(prompt).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
           Label(voice.recognitionLocale.isEmpty ? voice.status : voice.status + " · " + voice.recognitionLocale, systemImage: voice.listening ? "waveform" : "mic")
             .foregroundStyle(.secondary).font(.subheadline)
+          Toggle("Confirm speech in noisy places", isOn: $reviewSpeech)
+            .font(.subheadline)
+          if voice.listening && !voice.waitingForWake {
+            Button(tamil ? "பேசி முடித்தேன்" : hindi ? "बोलना पूरा हुआ" : "Finish speaking") {
+              voice.commit()
+            }.buttonStyle(.bordered)
+          }
           ScrollViewReader { proxy in
             List(moments) { moment in
               VStack(alignment: .leading, spacing: 5) {
@@ -103,6 +112,21 @@ struct ConsultationView: View {
         }
       }
     }
+    .alert("Use this speech?", isPresented: Binding(
+      get: { pendingSpeech != nil },
+      set: { if !$0 { pendingSpeech = nil } }
+    ), presenting: pendingSpeech) { words in
+      Button("Use") {
+        pendingSpeech = nil
+        receive(words)
+      }
+      Button("Discard", role: .cancel) {
+        pendingSpeech = nil
+        listen()
+      }
+    } message: { words in
+      Text(verbatim: words)
+    }
     .confirmationDialog(
       "Discard this report?", isPresented: $confirmCancel, titleVisibility: .visible
     ) {
@@ -117,6 +141,7 @@ struct ConsultationView: View {
     .onChange(of: phase) { _, value in
       if value == .background {
         active = false
+        pendingSpeech = nil
         silence()
       }
     }
@@ -207,7 +232,7 @@ struct ConsultationView: View {
       try? await Task.sleep(for: .milliseconds(150))
       guard !Task.isCancelled, listeningAllowed, voice.status == "Ready" else { return }
       await voice.listen(locale: locale, timed: true) { words in
-        if listeningAllowed { receive(words) }
+        handleSpeech(words)
       }
     }
   }
@@ -217,7 +242,7 @@ struct ConsultationView: View {
     voice.speak(
       question, locale: locale,
       thenListen: { words in
-        if listeningAllowed { receive(words) }
+        handleSpeech(words)
       })
   }
   private func addPhoto(_ image: UIImage?, _ cm: Int?) {
@@ -233,6 +258,15 @@ struct ConsultationView: View {
     typed = ""
     editing = false
     receive(input)
+  }
+  private func handleSpeech(_ words: String) {
+    guard listeningAllowed else { return }
+    if reviewSpeech && !DiaryStore.sensitive(words) {
+      pendingSpeech = words
+      silence()
+    } else {
+      receive(words)
+    }
   }
   private func receive(_ input: String) {
     guard completed == nil, !photo else { return }

@@ -16,3 +16,5 @@ node_modules/
 
 ios/OpticalModels/prompts.json
 *.mlpackage/
+ios/whisper.xcframework/
+ios/OpticalModels/ggml-*.bin

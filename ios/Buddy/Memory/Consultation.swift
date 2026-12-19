@@ -53,9 +53,9 @@ enum ReportIntent: Equatable {
       .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
       .trimmingCharacters(in: .whitespaces)
     switch text {
-    case "ரிப்போர்ட் தொடங்கு", "ரிப்போர்ட் ஆரம்பி", "அறிக்கையை தொடங்கு", "அறிக்கையைத் தொடங்கு", "ரிப்போர்ட் ஸ்டார்ட் பண்ணு", "report aarambi", "report start pannu": return .start
-    case "படம் எடு", "போட்டோ எடு", "ஒரு போட்டோ எடு", "புகைப்படம் எடு", "இன்னொரு படம் எடு", "இன்னொரு போட்டோ எடு", "photo edu", "padam edu": return .photo
-    case "ரிப்போர்ட் முடி", "ரிப்போர்ட்டை முடி", "அறிக்கையை முடி", "ரிப்போர்ட் முடிச்சிடு", "report mudichidu", "report mudi": return .end
+    case "ரிப்போர் தொடங்கு", "report शुरू करो", "report start பண்ணு", "ரிப்போர்ட் ஸ்டார்ட் பண்ணுங்க", "ரிப்போர்ட் தொடங்கு", "ரிப்போர்ட் ஆரம்பி", "அறிக்கையை தொடங்கு", "அறிக்கையைத் தொடங்கு", "ரிப்போர்ட் ஸ்டார்ட் பண்ணு", "report aarambi", "report start pannu": return .start
+    case "photo लो", "photo எடு", "போட்டோ எடுங்க", "படம் எடு", "போட்டோ எடு", "ஒரு போட்டோ எடு", "புகைப்படம் எடு", "இன்னொரு படம் எடு", "இன்னொரு போட்டோ எடு", "photo edu", "padam edu": return .photo
+    case "report बंद करो", "report முடி", "ரிப்போர்ட் முடிங்க", "ரிப்போர்ட் முடி", "ரிப்போர்ட்டை முடி", "அறிக்கையை முடி", "ரிப்போர்ட் முடிச்சிடு", "report mudichidu", "report mudi": return .end
     case "கடைசி குறிப்பை நீக்கு", "கடைசி பதிவை நீக்கு": return .undo
     default: break
     }

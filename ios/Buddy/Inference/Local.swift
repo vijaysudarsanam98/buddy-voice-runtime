@@ -3,7 +3,7 @@ import FoundationModels
 @MainActor enum Local {
     private static var warmed: LanguageModelSession?
     private static func fresh() -> LanguageModelSession {
-        LanguageModelSession(instructions:"Answer directly in the user's language. Use one short sentence, ideally under 15 words. Omit greetings and restating the question. Never assert personal facts or current live information. If uncertain say you don't know.")
+        LanguageModelSession(instructions:"Answer directly in English. Use one short sentence, ideally under 15 words. Omit greetings and restating the question. Never assert personal facts or current live information. If uncertain say you don't know.")
     }
     static func prime() {
         guard warmed == nil, SystemLanguageModel.default.availability == .available else { return }

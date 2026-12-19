@@ -4,7 +4,7 @@ enum WakePhrase {
   // nil means no wake phrase. Empty means the wearer paused after the greeting.
   private static let regex = try! NSRegularExpression(
     pattern:
-      #"(?i)(?<![\p{L}\p{M}\d])(?:hey|ஹே|ஹாய்|हे|हेय)[\s,।.!?]+(?:buddy|பட்டி|படி|படீ|बडी|बड्डी|बडी़|बडीजी|बड़ी)(?![\p{L}\p{M}\d])"#)
+      #"(?i)(?<![\p{L}\p{M}\d])(?:hey|ஹே|ஹாய்|हे|हेय)[\s,।.!?]+(?:buddy|பட்டி|படி|படீ|बडी|बड्डी|बडी़|बडीजी|बड़ी|बड्डि)(?![\p{L}\p{M}\d])"#)
 
   static func command(in text: String) -> String? {
     let full = NSRange(text.startIndex..., in: text)

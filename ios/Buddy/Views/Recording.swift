@@ -56,7 +56,7 @@ final class SpeechFeed: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, 
       if auth == .authorized, let local = Diagnostics.recognizer(locale), session.canAddOutput(audio) {
         recognizer = local
         session.addOutput(audio)
-        feed.request.contextualStrings = Voice.opticalHints(locale)
+        feed.request.contextualStrings = Voice.opticalHints
         feed.request.taskHint = .dictation
         feed.request.requiresOnDeviceRecognition = true
         feed.request.shouldReportPartialResults = true

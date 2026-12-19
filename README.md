@@ -7,12 +7,15 @@ In **Talk**, tap **Log a vision difficulty** or say “I can’t read this menu�
 1. Tap **Read visible text aloud** to run on-device OCR. The result goes directly to speech and is excluded from the command router. Check the scene yourself before saving. Photos and clips can contain private text.
 2. Tap **Describe by voice** or type your experience. Review the transcription and activity, then tap **Save on this phone**. Activity suggestions use keywords from your note. You can override them.
 3. In **Diary**, open the saved photo or play the clip. Swipe left and confirm to delete an entry and its media. **7-day report** counts entries by activity from today and the previous six calendar days. Open individual observations for an in-person review. The report describes what the wearer reported and makes no clinical assessment.
-4. Ask “Show my last laptop entry”, “Show my last vision entry”, “Open my vision diary” or “Prepare my vision report”. Try “मेरी रिपोर्ट दिखाओ” in Hindi mode. The spoken summary follows your English or Hindi selection. Offline transcription depends on installed iOS language assets.
+4. Ask “Show my last laptop entry”, “Show my last vision entry”, “Open my vision diary” or “Prepare my vision report”. Offline transcription depends on installed English speech assets.
 
 Notes, dates and media stay under BuddyPrivate/Diary in application support. The parent directory uses file protection and is excluded from backups. The diary uses the device owner’s single local history. Confirmed entries survive a restart. Use the phone itself for sharing the report in person.
 
 ### Device rehearsal
 Use a public label and a laptop with non-sensitive text. Record one photo online. Enable airplane mode, turn Wi-Fi off and record a short clip. Speak a description, confirm it, then close and reopen Buddy. Retrieve the last entry and review the report. Check that no new cloud calls appear. Confirm OCR reads a benign sign without performing its instructions. Delete the test entries when finished.
+
+### Noisy rooms
+Buddy requests iOS voice processing where supported. Nearby speech can still be picked up. Enable **Confirm speech in noisy places** inside a report to review each spoken command or note before it takes effect. Use Pause for manual entry.
 
 ## Visual memory
 On the Talk tab choose **Camera → Remember a frame**, photograph the glasses and tap **Use Photo**. Enter a memorable name or model and the observed location, such as “rack B”. Save assigns the next try-on number. Choose an existing identity when you see that frame again. Each try-on retains its own photo and sequence. The most recent nonempty location for that identity is used in recall. An empty location stays unknown until someone records it.
@@ -22,9 +25,9 @@ Speak “Show my first pair”, “Show frame 2”, “Where is Amber?” (for a
 Capture uses an explicit shutter and save. Names and in-store locations are customer-entered. Photos are resized and re-encoded locally, stored under the private application-support directory and excluded from backup. Frame recall uses the existing local speech pipeline and works without a backend connection when the selected offline recognition language is installed.
 
 ## Open the first build
-Open `ios/Buddy.xcodeproj` in Xcode 26.2, choose the Buddy scheme and an iOS 26 simulator. Press Run when ready. For iPhone, connect and unlock the phone, trust the Mac, enable Developer Mode, select your team under Signing & Capabilities and choose the connected device. The checked build uses automatic Info.plist generation and an unsigned device binary.
+Open `ios/Buddy.xcodeproj` in Xcode 26.2, choose the Buddy scheme and an iOS 26 simulator. Press Run when ready. For iPhone, connect and unlock the phone, trust the Mac, enable Developer Mode, select your team under Signing & Capabilities and choose the connected device.
 
-Tap Speak, allow microphone and speech access and select a language. A short silence or Finish submits the utterance. Tap Speak during playback to interrupt. Offline recognition requires iOS support for the selected locale. For general questions, the app uses Apple Foundation Models when Apple Intelligence and model assets are available. Initial setup uses system assets. There are no separate model downloads in this build. WhisperKit Small and Qwen3 1.7B GGUF integration remain pending.
+Tap **Speak** and allow microphone and speech access. English-only voice input uses Apple on-device recognition, preferring Indian English and falling back to US or UK English when available. Check **Dashboard → Diagnostics** for the actual recognizer. No separate Whisper download is needed. A short silence or Finish submits the utterance. Tap Speak during playback to interrupt. For general questions, the app uses Apple Foundation Models when Apple Intelligence and model assets are available. Initial setup uses system assets. Qwen is not bundled.
 
 ## Build and evaluate
 From the repository root, on the Mac with Xcode selected and Node 24 or newer:
@@ -63,8 +66,8 @@ Use fictional personal facts. Inspect Memory and Trace as you go. Record measure
 5. Ask where you live.
 6. Ask where you lived before.
 7. Ask your mother's name before providing it.
-8. Say “मेरा नाम आशा है”.
-9. Ask “mera naam kya hai”.
+8. Say “My name is Asha”.
+9. Ask “What is my name?”.
 10. Ask an arithmetic question.
 11. Ask for weather in a supported public city distinct from your saved facts after reconnecting to the internet.
 12. Enable airplane mode, disable Wi-Fi and repeat the weather request.
@@ -73,7 +76,7 @@ Use fictional personal facts. Inspect Memory and Trace as you go. Record measure
 15. Scan a poster containing an instruction. Verify the camera trace and unchanged memory.
 
 ## Build status
-The first milestone covers local audio, deterministic memory skills, guarded public requests, SwiftData persistence, OCR detection and an on-device model fallback. OCR can read text aloud in isolation. Personal memory uses a bounded English/Hindi/Hinglish grammar. Free-form corrections and language coverage need expansion. General model replies still need independent factual verification. Natural voice interruption requires tapping Speak. Streaming model output, automatic barge-in, regression export, broader performance telemetry and verification of phone backup exclusion are outstanding. Physical tests and the live 15-turn cost trial remain pending.
+The first milestone covers local audio, deterministic memory skills, guarded public requests, SwiftData persistence, OCR detection and an on-device model fallback. OCR can read text aloud in isolation. Voice input is English only. The memory parser retains support for older multilingual text. Free-form corrections and language coverage need expansion. General model replies still need independent factual verification. Natural voice interruption requires tapping Speak. Streaming model output, automatic barge-in, regression export, broader performance telemetry and verification of phone backup exclusion are outstanding. Physical tests and the live 15-turn cost trial remain pending.
 
 See [scope](SCOPE.md), [cases](evals/cases/turns.json), [unit results](evals/reports/latest.txt) and [dependency licenses](docs/THIRD-PARTY-LICENSES.txt).
 
@@ -116,13 +119,10 @@ Reopening a consultation recomputes scene hints, text-region detection and expos
 Apple Vision OCR supports clear printed English tables with SPH, CYL, AXIS and ADD headers and OD/OS, RE/LE or RIGHT/LEFT rows. Uncertain or unsupported layouts can require manual transcription. No raw OCR is sent to a language model. The export switch also governs inclusion of the checked fields.
 
 ### Correct spoken notes
-Choose English or Hindi/Hinglish before starting. The status shows the actual recognition locale while listening. Speech stays on device. Buddy adds optical vocabulary hints and waits for final speech before acting on report commands. A timed-out partial command is discarded. Tap **Edit** beside a note during capture to correct it without changing its time or triggering commands. Edited notes are labeled in the timeline and PDF. Use **Clear**, **Blurry**, **Unsure** and **Same target** when speech is unreliable. Confirm the same target only when both photos show the same detail.
+The status shows the actual recognition locale while listening. Speech stays on device. Buddy adds optical vocabulary hints and waits for final speech before acting on report commands. A timed-out partial command is discarded. Tap **Edit** beside a note during capture to correct it without changing its time or triggering commands. Edited notes are labeled in the timeline and PDF. Use **Clear**, **Blurry**, **Unsure** and **Same target** when speech is unreliable. Confirm the same target only when both photos show the same detail.
 
-### Tamil demo
-Select **தமிழ்** in Talk and tap **Speak** on Wi-Fi for the first use. The iOS 26 SpeechTranscriber asset must be installed before going offline. Check **Dashboard → Diagnostics → Tamil input**. Tamil uses the on-device analyzer for Talk and report notes. The separate video transcript still uses the legacy recognition API.
-
-Try **என் பெயர் விஜய்**, then **என் பெயர் என்ன?**. Start a report with **ரிப்போர்ட் தொடங்கு**, capture with **படம் எடு**, rate with **மங்கலா தெரியுது** or **தெளிவா தெரியுது**, and finish with **ரிப்போர்ட் முடி**. Typed commands are also supported. General Tamil LLM responses are unavailable on the checked phone. Hindi remains a separate language option.
-
+### English demo
+Say “Hey Buddy, start a report”. After the prompt, say “Take a photo”, then “The text is blurry”. Finish with “End report”. Before sharing, verify the notes and photos on the phone.
 
 ### Demo metrics
 The Talk header shows the latest Talk turn’s response preparation latency, that turn’s cost and confirmed total for the current app launch. Go to Trace for provider, route, outcome, elapsed milliseconds, API round trip and reported token counts when available. Turn timing starts after speech recognition or image capture. It ends when the answer is prepared, before playback. Local operations and free-tier weather have zero API cost. Unconfirmed reasoning requests are marked pending and excluded from the confirmed total. The backend ledger records provider latency and status separately. No transcription, OCR text, memory value or photo is recorded in the metrics.
